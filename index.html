@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track recurring subscriptions, spending and upcoming renewals privately in your browser.">
+  <title>Subscription Ghost Hunter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-icon" aria-hidden="true">👻</div>
+    <span class="app-eyebrow">PERSONAL FINANCE DASHBOARD</span>
+    <h1>Subscription Ghost Hunter</h1>
+    <p>Find the subscriptions haunting your wallet.</p>
+    <span class="privacy-label">🔒 No account required</span>
+  </header>
+  <main class="container">
+    <section class="summary-grid" aria-label="Spending overview">
+      <article class="summary-card">
+        <span class="summary-icon" aria-hidden="true">💳</span>
+        <h2>Monthly Spending</h2>
+        <p id="monthly-total" class="summary-value purple">$0.00</p>
+        <span class="summary-description">Average per month</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon" aria-hidden="true">📅</span>
+        <h2>Yearly Spending</h2>
+        <p id="yearly-total" class="summary-value green">$0.00</p>
+        <span class="summary-description">Estimated annual cost</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon" aria-hidden="true">👻</span>
+        <h2>Total Subscriptions</h2>
+        <p id="total-subscriptions" class="summary-value blue">0</p>
+        <span class="summary-description">Subscriptions tracked</span>
+      </article>
+    </section>
+    <section id="renewal-alert" class="renewal-alert" hidden aria-live="polite">
+      <span class="alert-icon" aria-hidden="true">⚠️</span>
+      <div><h2 id="renewal-alert-title">Upcoming Renewals</h2><p id="renewal-alert-message"></p></div>
+    </section>
+    <section class="panel form-panel">
+      <h2 id="form-title">Add a Subscription</h2>
+      <p class="subtitle">Keep track of your recurring expenses.</p>
+      <form id="subscription-form">
+        <div class="form-group">
+          <label for="name">Subscription Name</label>
+          <input type="text" id="name" placeholder="e.g. Netflix" maxlength="100" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" placeholder="15.99" min="0.01" max="1000000" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="cycle">Billing Cycle</label>
+            <select id="cycle" required><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="renewal">Next Renewal Date</label>
+          <input type="date" id="renewal" min="1000-01-01" max="9999-12-31" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option>Entertainment</option><option>Gaming</option><option>Software</option><option>Fitness</option><option>Shopping</option><option>Education</option><option>Utilities</option><option>Other</option>
+          </select>
+        </div>
+        <button type="submit" id="submit-button" class="primary-button">+ Add Subscription</button>
+        <button type="button" id="cancel-edit-button" class="secondary-button" hidden>Cancel Editing</button>
+        <p id="form-message" role="status"></p>
+        <p id="storage-message" role="status"></p>
+        <p class="privacy-note">🔒 Your subscription data is stored locally in your browser.</p>
+      </form>
+    </section>
+    <section class="panel subscriptions-panel">
+      <div class="section-heading"><h2>Your Subscriptions</h2><span id="subscription-count">0 subscriptions</span></div>
+      <p class="subtitle">All the subscriptions haunting your wallet.</p>
+      <div id="subscription-list"></div>
+    </section>
+  </main>
+  <dialog id="cancel-modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-header"><h2 id="modal-title">Cancel Subscription</h2><button type="button" id="close-modal" class="modal-close" aria-label="Close cancellation email">&times;</button></div>
+    <p class="subtitle">Review and customize your cancellation email.</p>
+    <div class="form-group"><label for="email-subject">Email Subject</label><input type="text" id="email-subject"></div>
+    <div class="form-group"><label for="email-body">Email Message</label><textarea id="email-body" rows="12"></textarea></div>
+    <button type="button" id="copy-email" class="primary-button">Copy Cancellation Email</button>
+    <p id="copy-message" role="status"></p>
+    <p class="modal-disclaimer">This tool generates a cancellation request. You must send it yourself and confirm cancellation. Some services require cancellation in their account settings.</p>
+  </dialog>
+  <footer class="app-footer"><p>👻 Subscription Ghost Hunter</p><p>Built with HTML, CSS and JavaScript</p><p class="footer-version">Version 1.0</p></footer>
+</body>
+</html>
